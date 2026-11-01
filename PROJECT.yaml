@@ -1,0 +1,8 @@
+# Declared metadata. Volatile state (last deploy, cron status, git drift)
+# is probed live by ~/Coding/_meta/coding-status — never recorded here.
+name: battery-log
+owner: cove-xyz
+status: live
+purpose: Logs MacBook battery drain, whole-system watts and busiest apps every 10 min, to diagnose poor battery life
+stack: bash + launchd
+runs: launchd agent com.cove.battery-log (~/Library/LaunchAgents), data in ~/.local/state/battery-log/log.csv
