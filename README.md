@@ -11,8 +11,12 @@ Cost: ~0.5 s CPU per run. launchd does not wake a sleeping Mac for it.
 
     ./report.sh          # per-day drain %/hr and avg watts on battery, busiest apps
 
-Install / uninstall:
+Install / uninstall (expects the repo at `~/Coding/personal/battery-log`; edit the plist path if not):
 
-    cp com.cove.battery-log.plist ~/Library/LaunchAgents/
+    sed "s|__HOME__|$HOME|g" com.cove.battery-log.plist > ~/Library/LaunchAgents/com.cove.battery-log.plist
     launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.cove.battery-log.plist
     launchctl bootout gui/$(id -u)/com.cove.battery-log    # to stop
+
+## License
+
+MIT. See [LICENSE](LICENSE).
